@@ -1,0 +1,17 @@
+# Logs
+*.log
+
+# npm
+node_modules
+
+# Build
+main.js
+*.js.map
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db

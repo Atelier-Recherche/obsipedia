@@ -1,0 +1,10 @@
+{
+  "id": "obsipedia",
+  "name": "Obsipedia",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Search and display Wikipedia, Wiktionary, and other Wikimedia content directly in Obsidian. Mobile compatible.",
+  "author": "Gabu",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

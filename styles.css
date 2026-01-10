@@ -1,0 +1,408 @@
+/* Obsipedia Plugin Styles */
+.external-link {
+	background-image: none !important;
+	padding-inline-end: 0 !important;
+}
+
+.obsipedia-view {
+	padding: 0;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Header */
+.obsipedia-header {
+	padding: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background-color: var(--background-secondary);
+}
+
+.obsipedia-search-container {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.obsipedia-search-input {
+	flex: 1;
+	padding: 6px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 14px;
+}
+
+.obsipedia-search-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+.obsipedia-search-button {
+	padding: 6px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--interactive-normal);
+	color: var(--text-normal);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.obsipedia-search-button:hover {
+	background-color: var(--interactive-hover);
+}
+
+.obsipedia-wiki-selector,
+.obsipedia-lang-selector {
+	padding: 6px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 13px;
+	cursor: pointer;
+	margin-right: 8px;
+}
+
+.obsipedia-wiki-selector:last-child,
+.obsipedia-lang-selector:last-child {
+	margin-right: 0;
+}
+
+/* Content */
+.obsipedia-content {
+	flex: 1;
+	overflow-y: auto;
+	padding: 16px;
+	user-select: text !important;
+}
+
+/* Welcome */
+.obsipedia-welcome {
+	text-align: center;
+	padding: 40px 20px;
+}
+
+.obsipedia-welcome h2 {
+	color: var(--text-normal);
+	margin-bottom: 16px;
+}
+
+.obsipedia-welcome p {
+	color: var(--text-muted);
+	margin-bottom: 24px;
+}
+
+.obsipedia-welcome ul {
+	list-style: none;
+	padding: 0;
+	text-align: left;
+	max-width: 400px;
+	margin: 0 auto;
+}
+
+.obsipedia-welcome li {
+	padding: 8px 0;
+	color: var(--text-muted);
+}
+
+.obsipedia-welcome li::before {
+	content: "✓ ";
+	color: var(--interactive-accent);
+	font-weight: bold;
+	margin-right: 8px;
+}
+
+/* Loading */
+.obsipedia-loading {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--text-muted);
+}
+
+/* No results */
+.obsipedia-no-results {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--text-muted);
+}
+
+/* Error */
+.obsipedia-error {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--text-error);
+}
+
+/* Search Results */
+.obsipedia-results h3 {
+	color: var(--text-normal);
+	margin-bottom: 16px;
+	font-size: 18px;
+}
+
+.obsipedia-results-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.obsipedia-result-item {
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background-color: var(--background-secondary);
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.obsipedia-result-item:hover {
+	background-color: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+	transform: translateY(-2px);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.obsipedia-result-title {
+	color: var(--text-normal);
+	margin: 0 0 8px 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.obsipedia-result-snippet {
+	color: var(--text-muted);
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* Page Display */
+.obsipedia-page {
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.obsipedia-page-header {
+	margin-bottom: 24px;
+	padding-bottom: 16px;
+	border-bottom: 2px solid var(--background-modifier-border);
+}
+
+.obsipedia-header-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.obsipedia-back-button {
+	padding: 6px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--interactive-normal);
+	color: var(--text-normal);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.obsipedia-back-button:hover {
+	background-color: var(--interactive-hover);
+}
+
+.obsipedia-external-link-icon {
+	padding: 6px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--interactive-normal);
+	color: var(--text-muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s ease;
+	text-decoration: none;
+}
+
+.obsipedia-external-link-icon:hover {
+	background-color: var(--interactive-hover);
+	color: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+}
+
+.obsipedia-page-header h1 {
+	color: var(--text-normal);
+	margin: 12px 0;
+	font-size: 28px;
+	font-weight: 700;
+}
+
+.obsipedia-thumbnail {
+	margin: 20px 0;
+	text-align: center;
+}
+
+.obsipedia-thumbnail img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.obsipedia-extract {
+	padding: 16px;
+	margin: 20px 0;
+	background-color: var(--background-secondary);
+	border-left: 4px solid var(--interactive-accent);
+	border-radius: 4px;
+}
+
+.obsipedia-extract p {
+	color: var(--text-normal);
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.6;
+	font-style: italic;
+}
+
+.obsipedia-page-content {
+	color: var(--text-normal);
+	line-height: 1.6;
+}
+
+.obsipedia-page-content h1,
+.obsipedia-page-content h2,
+.obsipedia-page-content h3,
+.obsipedia-page-content h4,
+.obsipedia-page-content h5,
+.obsipedia-page-content h6 {
+	color: var(--text-normal);
+	margin-top: 24px;
+	margin-bottom: 12px;
+}
+
+.obsipedia-page-content p {
+	margin-bottom: 12px;
+}
+
+.obsipedia-page-content ul,
+.obsipedia-page-content ol {
+	margin-bottom: 12px;
+	padding-left: 24px;
+}
+
+.obsipedia-page-content a {
+	color: var(--interactive-accent);
+	text-decoration: none;
+}
+
+.obsipedia-page-content a:hover {
+	text-decoration: underline;
+}
+
+/* Hide external link icon for wiki:// links */
+.obsipedia-page-content a[href^="wiki://"]::after {
+	display: none !important;
+}
+
+.obsipedia-page-content a[href^="wiki://"] svg {
+	display: none !important;
+}
+
+/* Table of Contents (Sticky) */
+.obsipedia-toc {
+	position: sticky;
+	top: 0;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 12px;
+	margin-bottom: 20px;
+	z-index: 10;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.obsipedia-toc-title {
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--text-muted);
+	margin-bottom: 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.obsipedia-toc-list {
+	display: flex;
+	gap: 12px;
+	overflow-x: auto;
+	padding-bottom: 4px;
+}
+
+.obsipedia-toc-list::-webkit-scrollbar {
+	height: 4px;
+}
+
+.obsipedia-toc-list::-webkit-scrollbar-thumb {
+	background-color: var(--background-modifier-border);
+	border-radius: 2px;
+}
+
+.obsipedia-toc-item {
+	flex-shrink: 0;
+	padding: 6px 12px;
+	border-radius: 4px;
+	background-color: var(--background-secondary);
+	color: var(--text-normal);
+	font-size: 13px;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: all 0.2s ease;
+	border: 1px solid transparent;
+}
+
+.obsipedia-toc-item:hover {
+	background-color: var(--interactive-hover);
+	border-color: var(--interactive-accent);
+	color: var(--interactive-accent);
+}
+
+.obsipedia-toc-h3 {
+	opacity: 0.8;
+	font-size: 12px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+	.obsipedia-header {
+		padding: 8px;
+	}
+
+	.obsipedia-search-container {
+		flex-direction: column;
+	}
+
+	.obsipedia-wiki-selector,
+	.obsipedia-lang-selector {
+		width: 100%;
+		margin-right: 0;
+		margin-bottom: 8px;
+	}
+
+	.obsipedia-content {
+		padding: 12px;
+	}
+
+	.obsipedia-page-header h1 {
+		font-size: 24px;
+	}
+
+	.obsipedia-result-item {
+		padding: 10px;
+	}
+}
