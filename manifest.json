@@ -1,10 +1,10 @@
 {
-  "id": "obsipedia",
-  "name": "Obsipedia",
+  "id": "wikipanel",
+  "name": "WikiPanel",
   "version": "1.0.0",
   "minAppVersion": "0.15.0",
-  "description": "Search and display Wikipedia, Wiktionary, and other Wikimedia content directly in Obsidian. Mobile compatible.",
-  "author": "Gabu",
-  "authorUrl": "",
+  "description": "Recherche et affichage Wikipedia, Wiktionary et autres contenus Wikimedia dans un panneau latéral. Compatible mobile.",
+  "author": "l'Atelier",
+  "authorUrl": "https://atelier.atechnologie.fr/activites/programmation-doutils/",
   "isDesktopOnly": false
 }

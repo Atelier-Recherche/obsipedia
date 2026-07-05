@@ -1,4 +1,5 @@
 import { requestUrl, RequestUrlResponse } from 'obsidian';
+import { t } from './i18n';
 
 export interface WikiSearchResult {
     title: string;
@@ -12,6 +13,18 @@ export interface WikiPage {
     url: string;
     extract: string;
     thumbnail?: string;
+    sections?: WikiSection[];
+}
+
+export interface WikiSection {
+    toclevel: number;
+    level: string;
+    line: string;
+    number: string;
+    index: string;
+    fromtitle: string;
+    byteoffset: number;
+    anchor: string;
 }
 
 export class WikipediaService {
@@ -47,8 +60,8 @@ export class WikipediaService {
 
             if (data.query && data.query.search) {
                 return data.query.search.map((result: any) => ({
-                    title: result.title,
-                    snippet: this.stripHtml(result.snippet),
+                    title: this.decodeHtmlEntities(result.title),
+                    snippet: this.decodeHtmlEntities(this.stripHtml(result.snippet)),
                     pageid: result.pageid
                 }));
             }
@@ -70,9 +83,9 @@ export class WikipediaService {
         const apiUrl = this.getApiUrl(wiki, language);
 
         try {
-            // Get page HTML content with categories
+            // Get page HTML content with categories and sections
             const contentResponse: RequestUrlResponse = await requestUrl({
-                url: `${apiUrl}?action=parse&page=${encodeURIComponent(title)}&prop=text|displaytitle|categories&format=json&origin=*`,
+                url: `${apiUrl}?action=parse&page=${encodeURIComponent(title)}&prop=text|displaytitle|categories|sections&format=json&origin=*`,
                 method: 'GET',
             });
 
@@ -106,7 +119,8 @@ export class WikipediaService {
                 content: markdown,
                 url: `https://${language}.${wiki === 'wikipedia' ? 'wikipedia.org' : wiki + '.org'}/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`,
                 extract: pageInfo.extract || '',
-                thumbnail: includeImages && pageInfo.thumbnail ? pageInfo.thumbnail.source : undefined
+                thumbnail: includeImages && pageInfo.thumbnail ? pageInfo.thumbnail.source : undefined,
+                sections: contentData.parse.sections || []
             };
 
             if (this.cacheEnabled) {
@@ -143,7 +157,7 @@ export class WikipediaService {
         // Add categories box at the top if meaningful categories exist
         let categoriesBox = '';
         if (meaningfulCategories.length > 0) {
-            categoriesBox = '> **Catégories** : ' + meaningfulCategories.join(', ') + '\n\n';
+            categoriesBox = '> **' + t('article.categories') + '** : ' + meaningfulCategories.join(', ') + '\n\n';
         }
 
         // Remove script, style, and navigation elements

@@ -21,7 +21,7 @@ export class WikipediaView extends ItemView {
     }
 
     getDisplayText(): string {
-        return 'Obsipedia';
+        return 'WikiPanel';
     }
 
     getIcon(): string {
@@ -135,7 +135,7 @@ export class WikipediaView extends ItemView {
         this.contentEl.empty();
 
         const welcome = this.contentEl.createDiv({ cls: 'obsipedia-welcome' });
-        welcome.createEl('h2', { text: 'Welcome to Obsipedia' });
+        welcome.createEl('h2', { text: 'Welcome to WikiPanel' });
         welcome.createEl('p', {
             text: 'Search for Wikipedia, Wiktionary, Wikiquote, or Wikisource articles using the search bar above.'
         });

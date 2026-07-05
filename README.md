@@ -1,11 +1,13 @@
-# Obsipedia
+# WikiPanel
 
-Un plugin Obsidian pour rechercher et afficher des pages Wikipedia, Wiktionary, Wikiquote et Wikisource directement dans Obsidian. **Compatible avec Obsidian mobile (Android/iOS)**.
+Panneau latéral pour rechercher et afficher des pages Wikipedia, Wiktionary, Wikiquote et Wikisource. **Compatible mobile (Android/iOS).**
 
 ## Roadmap
-- interface multilingue
-- 
-
+- interface multilingue (automatique et selectable)
+- wikipedia nettoyer les "modifier"
+- ligne de recherche plus compacte avec la langue et le moteur de recherche (wikipedia/wikidicionary ect...) sur la même ligne
+- pareille pour le sommaine ne pas mettre de titre et étre plus compacte
+- permettre de masquer des service dans le panneau depuis les paramétres
 
 ## Caractéristiques
 
@@ -27,10 +29,16 @@ Ce plugin est spécialement conçu pour fonctionner sur mobile Android/iOS. Cont
 
 ## Installation
 
+### Catalogue Obsidian / BRAT
+
+- **ID plugin** : `wikipanel` — dossier `.obsidian/plugins/wikipanel/`
+- **Dépôt** : [github.com/Morglaf/obsipedia](https://github.com/Morglaf/obsipedia)
+- **Release** : `.\Release-Plugin.ps1` puis soumission sur [community.obsidian.md](https://community.obsidian.md/account/plugins/)
+
 ### Installation manuelle
 
 1. Téléchargez les fichiers du plugin
-2. Copiez le dossier `obsipedia` dans votre dossier de plugins : `<vault>/.obsidian/plugins/`
+2. Copiez le dossier `wikipanel` dans votre dossier de plugins : `<vault>/.obsidian/plugins/`
 3. Rechargez Obsidian
 4. Activez le plugin dans Paramètres → Plugins communautaires
 
@@ -57,7 +65,7 @@ npm run dev
 ### Ouvrir le panneau
 
 - Cliquez sur l'icône 📖 dans la barre latérale
-- Ou utilisez la commande : `Ctrl/Cmd + P` → "Open Obsipedia panel"
+- Ou utilisez la commande : `Ctrl/Cmd + P` → « Ouvrir WikiPanel »
 
 ### Rechercher un article
 
@@ -68,7 +76,7 @@ npm run dev
 
 ### Paramètres
 
-Accédez aux paramètres via : Paramètres → Obsipedia
+Accédez aux paramètres via : Paramètres → WikiPanel
 
 - **Langue par défaut** : Langue utilisée par défaut pour les recherches
 - **Wiki par défaut** : Projet Wikimedia par défaut
@@ -166,13 +174,24 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 - Améliorer la documentation
 - Soumettre des pull requests
 
+## Conformité catalogue Obsidian
+
+| Élément | Détail |
+| --- | --- |
+| **Licence** | MIT — voir [LICENSE](LICENSE) |
+| **Réseau** | Oui — API REST publiques Wikimedia (Wikipedia, Wiktionary, Wikiquote, Wikisource) et services optionnels (CRICO, Pons) selon les moteurs activés dans les paramètres. Aucune télémétrie. |
+| **Fichiers hors vault** | Non |
+| **Mise à jour auto intégrée** | Non (catalogue Obsidian uniquement) |
+| **Compte requis** | Non |
+| **Paiement** | Non |
+
 ## Licence
 
-MIT
+MIT — voir [LICENSE](LICENSE).
 
 ## Auteur
 
-Gabu
+[l'Atelier](https://atelier.atechnologie.fr/)
 
 ---
 

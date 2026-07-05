@@ -1,5 +1,7 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import ObsipediaPlugin from '../main';
+import { setLocale, t } from './i18n';
+import type { UILocale } from './settings';
 
 export class ObsipediaSettingTab extends PluginSettingTab {
     plugin: ObsipediaPlugin;
@@ -13,21 +15,37 @@ export class ObsipediaSettingTab extends PluginSettingTab {
         const { containerEl } = this;
         containerEl.empty();
 
-        containerEl.createEl('h2', { text: 'Obsipedia Settings' });
+        containerEl.createEl('h2', { text: t('settings.title') });
 
         new Setting(containerEl)
-            .setName('Default language')
-            .setDesc('Default language for Wikipedia searches')
+            .setName(t('settings.uiLanguage'))
+            .setDesc(t('settings.uiLanguageDesc'))
             .addDropdown(dropdown => dropdown
-                .addOption('en', 'English')
-                .addOption('fr', 'Français')
-                .addOption('de', 'Deutsch')
-                .addOption('es', 'Español')
-                .addOption('it', 'Italiano')
-                .addOption('pt', 'Português')
-                .addOption('ru', 'Русский')
-                .addOption('ja', '日本語')
-                .addOption('zh', '中文')
+                .addOption('fr', t('uiLang.fr'))
+                .addOption('en', t('uiLang.en'))
+                .addOption('de', t('uiLang.de'))
+                .addOption('es', t('uiLang.es'))
+                .setValue(this.plugin.settings.uiLanguage)
+                .onChange(async (value) => {
+                    this.plugin.settings.uiLanguage = value as UILocale;
+                    setLocale(value);
+                    await this.plugin.saveSettings();
+                    this.display(); // Refresh to show all labels in new language
+                }));
+
+        new Setting(containerEl)
+            .setName(t('settings.defaultLanguage'))
+            .setDesc(t('settings.defaultLanguageDesc'))
+            .addDropdown(dropdown => dropdown
+                .addOption('en', t('lang.en'))
+                .addOption('fr', t('lang.fr'))
+                .addOption('de', t('lang.de'))
+                .addOption('es', t('lang.es'))
+                .addOption('it', t('lang.it'))
+                .addOption('pt', t('lang.pt'))
+                .addOption('ru', t('lang.ru'))
+                .addOption('ja', t('lang.ja'))
+                .addOption('zh', t('lang.zh'))
                 .setValue(this.plugin.settings.defaultLanguage)
                 .onChange(async (value) => {
                     this.plugin.settings.defaultLanguage = value;
@@ -36,13 +54,13 @@ export class ObsipediaSettingTab extends PluginSettingTab {
                 }));
 
         new Setting(containerEl)
-            .setName('Default wiki')
-            .setDesc('Default Wikimedia project to search')
+            .setName(t('settings.defaultWiki'))
+            .setDesc(t('settings.defaultWikiDesc'))
             .addDropdown(dropdown => dropdown
-                .addOption('wikipedia', 'Wikipedia')
-                .addOption('wiktionary', 'Wiktionary')
-                .addOption('wikiquote', 'Wikiquote')
-                .addOption('wikisource', 'Wikisource')
+                .addOption('wikipedia', t('wiki.wikipedia'))
+                .addOption('wiktionary', t('wiki.wiktionary'))
+                .addOption('wikiquote', t('wiki.wikiquote'))
+                .addOption('wikisource', t('wiki.wikisource'))
                 .setValue(this.plugin.settings.defaultWiki)
                 .onChange(async (value) => {
                     this.plugin.settings.defaultWiki = value as any;
@@ -51,8 +69,8 @@ export class ObsipediaSettingTab extends PluginSettingTab {
                 }));
 
         new Setting(containerEl)
-            .setName('Show images')
-            .setDesc('Display article thumbnails and images')
+            .setName(t('settings.showImages'))
+            .setDesc(t('settings.showImagesDesc'))
             .addToggle(toggle => toggle
                 .setValue(this.plugin.settings.showImages)
                 .onChange(async (value) => {
@@ -62,14 +80,25 @@ export class ObsipediaSettingTab extends PluginSettingTab {
                 }));
 
         new Setting(containerEl)
-            .setName('Enable cache')
-            .setDesc('Cache loaded articles for faster access')
+            .setName(t('settings.enableCache'))
+            .setDesc(t('settings.enableCacheDesc'))
             .addToggle(toggle => toggle
                 .setValue(this.plugin.settings.cacheEnabled)
                 .onChange(async (value) => {
                     this.plugin.settings.cacheEnabled = value;
                     await this.plugin.saveSettings();
                     this.plugin.updateViewSettings();
+                }));
+
+        new Setting(containerEl)
+            .setName(t('settings.mobileDrawerNoPadding'))
+            .setDesc(t('settings.mobileDrawerNoPaddingDesc'))
+            .addToggle(toggle => toggle
+                .setValue(this.plugin.settings.mobileDrawerNoPadding)
+                .onChange(async (value) => {
+                    this.plugin.settings.mobileDrawerNoPadding = value;
+                    await this.plugin.saveSettings();
+                    this.plugin.updateMobileDrawerPadding();
                 }));
     }
 }

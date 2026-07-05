@@ -1,7 +1,7 @@
 {
   "name": "obsipedia",
   "version": "1.0.0",
-  "description": "Wikipedia and Wiktionary integration for Obsidian",
+  "description": "Wikipedia and Wiktionary integration for vault notes",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

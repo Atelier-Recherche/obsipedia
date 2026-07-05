@@ -41,6 +41,29 @@ const context = await esbuild.context({
 
 if (prod) {
     await context.rebuild();
+
+    // Copy to Obsidian plugins folder
+    const fs = await import('fs');
+    const path = await import('path');
+    const destDir = "D:\\Notes\\.obsidian\\plugins\\obsipedia";
+
+    try {
+        if (!fs.existsSync(destDir)) {
+            fs.mkdirSync(destDir, { recursive: true });
+        }
+
+        const filesToCopy = ['main.js', 'styles.css', 'manifest.json'];
+
+        for (const file of filesToCopy) {
+            if (fs.existsSync(file)) {
+                fs.copyFileSync(file, path.join(destDir, file));
+                console.log(`Copied ${file} to ${destDir}`);
+            }
+        }
+    } catch (err) {
+        console.error('Error copying files:', err);
+    }
+
     process.exit(0);
 } else {
     await context.watch();
