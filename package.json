@@ -1,6 +1,6 @@
 {
   "name": "obsipedia",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Wikipedia and Wiktionary integration for vault notes",
   "main": "main.js",
   "scripts": {
