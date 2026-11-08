@@ -62,27 +62,13 @@ export class ObsipediaView extends ItemView {
         container.empty();
         container.addClass('obsipedia-main-view');
 
-        // Styles for the unified view
-        container.style.display = 'flex';
-        container.style.flexDirection = 'column';
-        container.style.height = '100%';
-
         // Header
         this.headerEl = container.createDiv({ cls: 'obsipedia-unified-header' });
-        this.headerEl.style.display = 'flex';
-        this.headerEl.style.alignItems = 'center';
-        this.headerEl.style.padding = '5px';
-        this.headerEl.style.gap = '5px';
-        this.headerEl.style.backgroundColor = 'var(--background-secondary)';
-        this.headerEl.style.borderBottom = '1px solid var(--background-modifier-border)';
 
         this.createHeader();
 
         // Content
         this.contentEl = container.createDiv({ cls: 'obsipedia-content' });
-        this.contentEl.style.flex = '1';
-        this.contentEl.style.overflowY = 'auto';
-        this.contentEl.style.padding = '10px';
 
         this.showWelcome();
     }
@@ -92,8 +78,7 @@ export class ObsipediaView extends ItemView {
 
         // 1. Provider Select
         const providerContainer = this.headerEl.createDiv({ cls: 'obsipedia-select-container' });
-        this.providerSelectEl = providerContainer.createEl('select');
-        this.providerSelectEl.style.maxWidth = '120px'; // Compact
+        this.providerSelectEl = providerContainer.createEl('select', { cls: 'obsipedia-provider-select' });
         if (this.settings.defaultWiki) {
             // Try to restore default provider from settings if possible, or just default to first
         }
@@ -113,8 +98,7 @@ export class ObsipediaView extends ItemView {
 
         // 2. Language Select
         const langContainer = this.headerEl.createDiv({ cls: 'obsipedia-select-container' });
-        this.langSelectEl = langContainer.createEl('select');
-        this.langSelectEl.style.maxWidth = '60px'; // Very compact
+        this.langSelectEl = langContainer.createEl('select', { cls: 'obsipedia-lang-select' });
 
         this.langSelectEl.addEventListener('change', () => {
             this.activeLanguage = this.langSelectEl.value;
@@ -122,9 +106,11 @@ export class ObsipediaView extends ItemView {
 
         // 3. Search Input
         const searchContainer = this.headerEl.createDiv({ cls: 'obsipedia-search-field-container' });
-        searchContainer.style.flex = '1';
-        this.searchInputEl = searchContainer.createEl('input', { type: 'text', placeholder: t('view.searchPlaceholder') });
-        this.searchInputEl.style.width = '100%';
+        this.searchInputEl = searchContainer.createEl('input', {
+            type: 'text',
+            cls: 'obsipedia-search-input',
+            placeholder: t('view.searchPlaceholder'),
+        });
 
         this.searchInputEl.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {

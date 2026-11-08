@@ -128,7 +128,7 @@ export class WikipediaProvider implements ISearchProvider {
         });
         setIcon(searchButton, 'search');
 
-        const searchBar = pageHeader.createDiv({ cls: 'obsipedia-page-search-bar', attr: { style: 'display: none;' } });
+        const searchBar = pageHeader.createDiv({ cls: 'obsipedia-page-search-bar is-hidden' });
         const searchInput = searchBar.createEl('input', {
             attr: { type: 'text', placeholder: t('article.searchPlaceholder') }
         });
@@ -197,19 +197,18 @@ export class WikipediaProvider implements ISearchProvider {
                     matches[currentMatchIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
             } else if (e.key === 'Escape') {
-                searchBar.style.display = 'none';
+                searchBar.addClass('is-hidden');
                 searchInput.value = '';
                 performSearch();
             }
         });
 
         searchButton.addEventListener('click', () => {
-            if (searchBar.style.display === 'none') {
-                searchBar.style.display = 'flex';
+            if (searchBar.hasClass('is-hidden')) {
+                searchBar.removeClass('is-hidden');
                 searchInput.focus();
             } else {
-                searchBar.style.display = 'none';
-                // Clean highlights
+                searchBar.addClass('is-hidden');
                 searchInput.value = '';
                 performSearch();
             }

@@ -1,8 +1,8 @@
 {
 	"id": "wikipanel",
 	"name": "WikiPanel",
-	"version": "1.0.1",
-	"minAppVersion": "0.15.0",
+	"version": "1.0.2",
+	"minAppVersion": "1.7.2",
 	"description": "Recherche et affichage Wikipedia, Wiktionary et autres contenus Wikimedia dans un panneau latéral. Compatible mobile.",
 	"author": "l'Atelier",
 	"authorUrl": "https://atelier.atechnologie.fr/activites/programmation-doutils/",

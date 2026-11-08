@@ -37,10 +37,8 @@ export default class ObsipediaPlugin extends Plugin {
         this.updateMobileDrawerPadding();
     }
 
-    async onunload() {
+    onunload() {
         document.body.removeClass('obsipedia-mobile-no-drawer-padding');
-        // Detach all views
-        this.app.workspace.detachLeavesOfType(VIEW_TYPE_OBSIPEDIA);
     }
 
     async activateView() {
@@ -61,7 +59,7 @@ export default class ObsipediaPlugin extends Plugin {
         }
 
         if (leaf) {
-            workspace.revealLeaf(leaf);
+            await workspace.revealLeaf(leaf);
         }
     }
 

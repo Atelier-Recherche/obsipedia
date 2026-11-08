@@ -15,7 +15,9 @@ export class ObsipediaSettingTab extends PluginSettingTab {
         const { containerEl } = this;
         containerEl.empty();
 
-        containerEl.createEl('h2', { text: t('settings.title') });
+        new Setting(containerEl)
+            .setName(t('settings.title'))
+            .setHeading();
 
         new Setting(containerEl)
             .setName(t('settings.uiLanguage'))
