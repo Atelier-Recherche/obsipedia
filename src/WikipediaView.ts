@@ -2,12 +2,13 @@ import { ItemView, WorkspaceLeaf, MarkdownRenderer, setIcon } from 'obsidian';
 import { WikipediaService, WikiPage } from './WikipediaService';
 import { ObsipediaSettings } from './settings';
 
+type DefaultWiki = ObsipediaSettings['defaultWiki'];
+
 export const VIEW_TYPE_WIKIPEDIA = 'wikipedia-view';
 
 export class WikipediaView extends ItemView {
     private service: WikipediaService;
     private settings: ObsipediaSettings;
-    private currentPage: WikiPage | null = null;
     private headerEl: HTMLElement;
 
     constructor(leaf: WorkspaceLeaf, service: WikipediaService, settings: ObsipediaSettings) {
@@ -66,10 +67,12 @@ export class WikipediaView extends ItemView {
             }
         };
 
-        searchButton.addEventListener('click', performSearch);
+        searchButton.addEventListener('click', () => {
+            void performSearch();
+        });
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                performSearch();
+                void performSearch();
             }
         });
 
@@ -78,7 +81,7 @@ export class WikipediaView extends ItemView {
             cls: 'obsipedia-wiki-selector'
         });
 
-        const wikis = [
+        const wikis: { value: DefaultWiki; label: string }[] = [
             { value: 'wikipedia', label: 'Wikipedia' },
             { value: 'wiktionary', label: 'Wiktionary' },
             { value: 'wikiquote', label: 'Wikiquote' },
@@ -96,7 +99,7 @@ export class WikipediaView extends ItemView {
         });
 
         wikiSelector.addEventListener('change', () => {
-            this.settings.defaultWiki = wikiSelector.value as any;
+            this.settings.defaultWiki = wikiSelector.value as DefaultWiki;
         });
 
         // Language selector
@@ -177,7 +180,7 @@ export class WikipediaView extends ItemView {
         results.forEach(result => {
             const resultItem = resultsList.createDiv({ cls: 'obsipedia-result-item' });
 
-            const titleEl = resultItem.createEl('h4', {
+            resultItem.createEl('h4', {
                 text: result.title,
                 cls: 'obsipedia-result-title'
             });
@@ -187,8 +190,8 @@ export class WikipediaView extends ItemView {
                 cls: 'obsipedia-result-snippet'
             });
 
-            resultItem.addEventListener('click', async () => {
-                await this.loadPage(result.title);
+            resultItem.addEventListener('click', () => {
+                void this.loadPage(result.title);
             });
         });
     }
@@ -216,7 +219,6 @@ export class WikipediaView extends ItemView {
             return;
         }
 
-        this.currentPage = page;
         await this.displayPage(page);
     }
 
@@ -268,19 +270,14 @@ export class WikipediaView extends ItemView {
         const contentContainer = pageContainer.createDiv({ cls: 'obsipedia-page-content' });
 
         // Render markdown content
-        await MarkdownRenderer.renderMarkdown(
-            page.content,
-            contentContainer,
-            '',
-            this
-        );
+        await MarkdownRenderer.render(this.app, page.content, contentContainer, '', this);
 
         // Extract headings for table of contents
         const headings = contentContainer.querySelectorAll('h2, h3');
         if (headings.length > 0) {
             // Create sticky table of contents
             const tocContainer = pageContainer.createDiv({ cls: 'obsipedia-toc' });
-            const tocTitle = tocContainer.createEl('div', { cls: 'obsipedia-toc-title', text: 'Sommaire' });
+            tocContainer.createEl('div', { cls: 'obsipedia-toc-title', text: 'Sommaire' });
             const tocList = tocContainer.createDiv({ cls: 'obsipedia-toc-list' });
 
             headings.forEach((heading, index) => {
@@ -306,13 +303,13 @@ export class WikipediaView extends ItemView {
         // Make Wikipedia links clickable for navigation
         const wikiLinks = contentContainer.querySelectorAll('a[href^="wiki://"]');
         wikiLinks.forEach((link) => {
-            link.addEventListener('click', async (e) => {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const href = link.getAttribute('href');
                 if (href) {
                     // Extract page name from wiki://Page_Name
                     const pageName = href.replace('wiki://', '').replace(/_/g, ' ');
-                    await this.loadPage(pageName);
+                    void this.loadPage(pageName);
                 }
             });
         });

@@ -62,10 +62,12 @@ export class PonsFrDeView extends ItemView {
             }
         };
 
-        searchButton.addEventListener('click', performSearch);
+        searchButton.addEventListener('click', () => {
+            void performSearch();
+        });
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                performSearch();
+                void performSearch();
             }
         });
     }
@@ -87,11 +89,6 @@ export class PonsFrDeView extends ItemView {
         this.contentEl.empty();
         const resultsContainer = this.contentEl.createDiv({ cls: 'obsipedia-results' });
 
-        await MarkdownRenderer.renderMarkdown(
-            markdown,
-            resultsContainer,
-            '',
-            this
-        );
+        await MarkdownRenderer.render(this.app, markdown, resultsContainer, '', this);
     }
 }

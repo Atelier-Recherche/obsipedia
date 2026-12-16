@@ -275,7 +275,7 @@ export function getLocale(): UILocale {
 }
 
 export function t(key: keyof TranslationKeys, params?: Record<string, string>): string {
-    let str = translations[currentLocale][key] ?? translations['en'][key] ?? key;
+    let str: string = translations[currentLocale][key] ?? translations['en'][key] ?? String(key);
     if (params) {
         for (const [k, v] of Object.entries(params)) {
             str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);

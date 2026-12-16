@@ -29,11 +29,6 @@ export class CriscoProvider implements ISearchProvider {
         container.empty();
         const resultsContainer = container.createDiv({ cls: 'obsipedia-results' });
 
-        await MarkdownRenderer.renderMarkdown(
-            markdown,
-            resultsContainer,
-            '',
-            component
-        );
+        await MarkdownRenderer.render(app, markdown, resultsContainer, '', component);
     }
 }

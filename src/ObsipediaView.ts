@@ -1,4 +1,4 @@
-import { ItemView, WorkspaceLeaf, setIcon, Notice } from 'obsidian';
+import { ItemView, WorkspaceLeaf, setIcon } from 'obsidian';
 import { ObsipediaSettings } from './settings';
 import { ISearchProvider } from './ISearchProvider';
 import { WikipediaProvider } from './WikipediaProvider';
@@ -40,9 +40,10 @@ export class ObsipediaView extends ItemView {
         this.providers.push(new PonsProvider());
         this.providers.push(new CriscoProvider());
 
-        // Default
-        this.activeProvider = this.providers[0];
-        this.activeLanguage = 'fr'; // Default preference or settings
+        // Default from settings
+        const defaultProvider = this.providers.find(p => p.id === this.settings.defaultWiki);
+        this.activeProvider = defaultProvider ?? this.providers[0];
+        this.activeLanguage = this.settings.defaultLanguage || 'fr';
     }
 
     getViewType(): string {
@@ -58,6 +59,8 @@ export class ObsipediaView extends ItemView {
     }
 
     async onOpen(): Promise<void> {
+        activeDocument.body.addClass('obsipedia-view-open');
+
         const container = this.containerEl.children[1] as HTMLElement;
         container.empty();
         container.addClass('obsipedia-main-view');
@@ -73,19 +76,22 @@ export class ObsipediaView extends ItemView {
         this.showWelcome();
     }
 
+    async onClose(): Promise<void> {
+        activeDocument.body.removeClass('obsipedia-view-open');
+    }
+
     private createHeader(): void {
         this.headerEl.empty();
 
         // 1. Provider Select
         const providerContainer = this.headerEl.createDiv({ cls: 'obsipedia-select-container' });
         this.providerSelectEl = providerContainer.createEl('select', { cls: 'obsipedia-provider-select' });
-        if (this.settings.defaultWiki) {
-            // Try to restore default provider from settings if possible, or just default to first
-        }
 
         this.providers.forEach(p => {
             const option = this.providerSelectEl.createEl('option', { value: p.id, text: p.displayName });
-            // Simple selection logic
+            if (p.id === this.activeProvider.id) {
+                option.selected = true;
+            }
         });
 
         this.providerSelectEl.addEventListener('change', () => {
@@ -114,7 +120,7 @@ export class ObsipediaView extends ItemView {
 
         this.searchInputEl.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                this.performSearch();
+                void this.performSearch();
             }
         });
 
@@ -122,7 +128,7 @@ export class ObsipediaView extends ItemView {
         const searchBtn = this.headerEl.createEl('button', { cls: 'obsipedia-search-btn' });
         setIcon(searchBtn, 'search');
         searchBtn.addEventListener('click', () => {
-            this.performSearch();
+            void this.performSearch();
         });
 
         // Initial populate of languages
@@ -146,19 +152,15 @@ export class ObsipediaView extends ItemView {
             this.activeLanguage = langs[0].code;
             this.langSelectEl.value = this.activeLanguage;
         }
-
-        // Disable if only 1 language? user might want to see it though.
     }
 
     private setActiveProvider(provider: ISearchProvider) {
         this.activeProvider = provider;
         this.updateLanguageOptions();
-        // Update placeholder or icon if needed
         this.searchInputEl.placeholder = t('view.searchProviderPlaceholder', { provider: provider.displayName });
 
-        // Automatically search if input is not empty? Maybe.
         if (this.searchInputEl.value.trim() !== "") {
-            this.performSearch();
+            void this.performSearch();
         } else {
             this.showWelcome();
         }
@@ -178,6 +180,5 @@ export class ObsipediaView extends ItemView {
 
     updateSettings(settings: ObsipediaSettings) {
         this.settings = settings;
-        // Re-init services if needed logic
     }
 }

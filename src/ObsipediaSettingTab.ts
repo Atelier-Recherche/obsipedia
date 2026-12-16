@@ -1,7 +1,7 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import ObsipediaPlugin from '../main';
 import { setLocale, t } from './i18n';
-import type { UILocale } from './settings';
+import type { ObsipediaSettings, UILocale } from './settings';
 
 export class ObsipediaSettingTab extends PluginSettingTab {
     plugin: ObsipediaPlugin;
@@ -65,7 +65,7 @@ export class ObsipediaSettingTab extends PluginSettingTab {
                 .addOption('wikisource', t('wiki.wikisource'))
                 .setValue(this.plugin.settings.defaultWiki)
                 .onChange(async (value) => {
-                    this.plugin.settings.defaultWiki = value as any;
+                    this.plugin.settings.defaultWiki = value as ObsipediaSettings['defaultWiki'];
                     await this.plugin.saveSettings();
                     this.plugin.updateViewSettings();
                 }));

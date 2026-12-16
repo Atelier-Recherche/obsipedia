@@ -27,6 +27,43 @@ export interface WikiSection {
     anchor: string;
 }
 
+interface MwSearchHit {
+    title: string;
+    snippet: string;
+    pageid: number;
+}
+
+interface MwSearchResponse {
+    query?: {
+        search?: MwSearchHit[];
+    };
+}
+
+interface MwCategory {
+    '*': string;
+}
+
+interface MwParseResponse {
+    error?: unknown;
+    parse?: {
+        text?: { '*': string };
+        displaytitle?: string;
+        categories?: MwCategory[];
+        sections?: WikiSection[];
+    };
+}
+
+interface MwPageInfo {
+    extract?: string;
+    thumbnail?: { source: string };
+}
+
+interface MwExtractResponse {
+    query?: {
+        pages?: Record<string, MwPageInfo>;
+    };
+}
+
 export class WikipediaService {
     private cache: Map<string, WikiPage> = new Map();
     private cacheEnabled: boolean;
@@ -56,10 +93,10 @@ export class WikipediaService {
                 method: 'GET',
             });
 
-            const data = response.json;
+            const data = response.json as MwSearchResponse;
 
-            if (data.query && data.query.search) {
-                return data.query.search.map((result: any) => ({
+            if (data.query?.search) {
+                return data.query.search.map((result) => ({
                     title: this.decodeHtmlEntities(result.title),
                     snippet: this.decodeHtmlEntities(this.stripHtml(result.snippet)),
                     pageid: result.pageid
@@ -89,9 +126,9 @@ export class WikipediaService {
                 method: 'GET',
             });
 
-            const contentData = contentResponse.json;
+            const contentData = contentResponse.json as MwParseResponse;
 
-            if (contentData.error) {
+            if (contentData.error || !contentData.parse?.text) {
                 console.error('Page not found:', contentData.error);
                 return null;
             }
@@ -102,10 +139,10 @@ export class WikipediaService {
                 method: 'GET',
             });
 
-            const extractData = extractResponse.json;
-            const pages = extractData.query.pages;
+            const extractData = extractResponse.json as MwExtractResponse;
+            const pages = extractData.query?.pages ?? {};
             const pageId = Object.keys(pages)[0];
-            const pageInfo = pages[pageId];
+            const pageInfo: MwPageInfo = pages[pageId] ?? {};
 
             // Get HTML content and categories
             const html = contentData.parse.text['*'];
@@ -134,13 +171,13 @@ export class WikipediaService {
         }
     }
 
-    private htmlToMarkdown(html: string, language: string, wiki: string, categories: any[]): string {
+    private htmlToMarkdown(html: string, language: string, wiki: string, categories: MwCategory[]): string {
         // Decode HTML entities FIRST
         let text = this.decodeHtmlEntities(html);
 
         // Filter categories to keep only meaningful ones (exclude technical categories)
         const meaningfulCategories = categories
-            .map((cat: any) => cat['*'])
+            .map((cat) => cat['*'])
             .filter((catName: string) => {
                 // Exclude technical categories
                 return !catName.startsWith('Page_utilisant') &&

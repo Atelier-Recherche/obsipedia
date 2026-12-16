@@ -19,7 +19,7 @@ export default class ObsipediaPlugin extends Plugin {
 
         // Add ribbon icon
         this.addRibbonIcon('search', t('ribbon.open'), () => {
-            this.activateView();
+            void this.activateView();
         });
 
         // Add command to open view
@@ -27,7 +27,7 @@ export default class ObsipediaPlugin extends Plugin {
             id: 'open-obsipedia',
             name: t('command.open'),
             callback: () => {
-                this.activateView();
+                void this.activateView();
             }
         });
 
@@ -38,7 +38,8 @@ export default class ObsipediaPlugin extends Plugin {
     }
 
     onunload() {
-        document.body.removeClass('obsipedia-mobile-no-drawer-padding');
+        activeDocument.body.removeClass('obsipedia-mobile-no-drawer-padding');
+        activeDocument.body.removeClass('obsipedia-view-open');
     }
 
     async activateView() {
@@ -82,9 +83,9 @@ export default class ObsipediaPlugin extends Plugin {
 
     updateMobileDrawerPadding() {
         if (this.settings.mobileDrawerNoPadding) {
-            document.body.addClass('obsipedia-mobile-no-drawer-padding');
+            activeDocument.body.addClass('obsipedia-mobile-no-drawer-padding');
         } else {
-            document.body.removeClass('obsipedia-mobile-no-drawer-padding');
+            activeDocument.body.removeClass('obsipedia-mobile-no-drawer-padding');
         }
     }
 }

@@ -55,7 +55,7 @@ export class WikipediaProvider implements ISearchProvider {
             resultItem.createEl('p', { text: result.snippet, cls: 'obsipedia-result-snippet' });
 
             resultItem.addEventListener('click', () => {
-                this.loadPage(result.title, language, container, app, component);
+                void this.loadPage(result.title, language, container, app, component);
             });
         });
     }
@@ -101,7 +101,6 @@ export class WikipediaProvider implements ISearchProvider {
             menuButton.addEventListener('click', (event) => {
                 const menu = new Menu();
                 page.sections?.forEach(section => {
-                    // Only show main sections (toclevel 1) or all? Let's show all with indentation.
                     const prefix = '  '.repeat(section.toclevel - 1);
                     menu.addItem((item) => {
                         item.setTitle(prefix + section.line)
@@ -142,7 +141,7 @@ export class WikipediaProvider implements ISearchProvider {
             contentContainer.querySelectorAll('.obsipedia-highlight').forEach(el => {
                 const parent = el.parentNode;
                 if (parent) {
-                    parent.replaceChild(document.createTextNode(el.textContent || ''), el);
+                    parent.replaceChild(activeDocument.createTextNode(el.textContent || ''), el);
                     parent.normalize();
                 }
             });
@@ -151,10 +150,9 @@ export class WikipediaProvider implements ISearchProvider {
 
             if (!query) return;
 
-            const walk = document.createTreeWalker(contentContainer, NodeFilter.SHOW_TEXT, null);
-            let node;
-            const nodesToReplace = [];
-            while (node = walk.nextNode()) {
+            const walk = activeDocument.createTreeWalker(contentContainer, NodeFilter.SHOW_TEXT, null);
+            const nodesToReplace: Node[] = [];
+            for (let node = walk.nextNode(); node; node = walk.nextNode()) {
                 const text = node.textContent?.toLowerCase();
                 if (text && text.includes(query)) {
                     nodesToReplace.push(node);
@@ -163,20 +161,21 @@ export class WikipediaProvider implements ISearchProvider {
 
             nodesToReplace.forEach(node => {
                 const text = node.textContent || '';
-                const fragment = document.createDocumentFragment();
+                const fragment = activeDocument.createDocumentFragment();
                 let lastIdx = 0;
-                let idx;
+                let idx = text.toLowerCase().indexOf(query, lastIdx);
                 const lowerText = text.toLowerCase();
-                while ((idx = lowerText.indexOf(query, lastIdx)) !== -1) {
-                    fragment.appendChild(document.createTextNode(text.substring(lastIdx, idx)));
-                    const highlight = document.createElement('span');
+                while (idx !== -1) {
+                    fragment.appendChild(activeDocument.createTextNode(text.substring(lastIdx, idx)));
+                    const highlight = activeDocument.createElement('span');
                     highlight.classList.add('obsipedia-highlight');
                     highlight.textContent = text.substring(idx, idx + query.length);
                     fragment.appendChild(highlight);
                     matches.push(highlight);
                     lastIdx = idx + query.length;
+                    idx = lowerText.indexOf(query, lastIdx);
                 }
-                fragment.appendChild(document.createTextNode(text.substring(lastIdx)));
+                fragment.appendChild(activeDocument.createTextNode(text.substring(lastIdx)));
                 node.parentNode?.replaceChild(fragment, node);
             });
 
@@ -214,8 +213,6 @@ export class WikipediaProvider implements ISearchProvider {
             }
         });
 
-
-
         if (page.thumbnail) {
             const thumbnailContainer = pageContainer.createDiv({ cls: 'obsipedia-thumbnail' });
             thumbnailContainer.createEl('img', { attr: { src: page.thumbnail, alt: page.title } });
@@ -227,7 +224,7 @@ export class WikipediaProvider implements ISearchProvider {
 
         const contentContainer = pageContainer.createDiv({ cls: 'obsipedia-page-content' });
 
-        await MarkdownRenderer.renderMarkdown(page.content, contentContainer, '', component);
+        await MarkdownRenderer.render(app, page.content, contentContainer, '', component);
 
         const wikiLinks = contentContainer.querySelectorAll('a[href^="wiki://"]');
         wikiLinks.forEach((link) => {
@@ -236,7 +233,7 @@ export class WikipediaProvider implements ISearchProvider {
                 const href = link.getAttribute('href');
                 if (href) {
                     const pageName = href.replace('wiki://', '').replace(/_/g, ' ');
-                    this.loadPage(pageName, language, container, app, component);
+                    void this.loadPage(pageName, language, container, app, component);
                 }
             });
         });
