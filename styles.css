@@ -40,10 +40,14 @@
 	display: none;
 }
 
-/* Obsipedia Plugin Styles */
-.external-link {
-	background-image: none !important;
-	padding-inline-end: 0 !important;
+/* Obsipedia Plugin Styles — scoped override of Obsidian external-link affordances */
+.obsipedia-main-view a.external-link,
+.obsipedia-page a.external-link,
+.obsipedia-external-link-icon.external-link,
+.obsipedia-page-content a.external-link {
+	background-image: none;
+	background-size: 0;
+	padding-inline-end: 0;
 }
 
 .obsipedia-view {

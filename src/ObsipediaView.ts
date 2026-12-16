@@ -175,7 +175,7 @@ export class ObsipediaView extends ItemView {
 
     private showWelcome() {
         this.contentEl.empty();
-        this.contentEl.createEl('div', { text: t('view.welcome') });
+        this.contentEl.createDiv({ text: t('view.welcome') });
     }
 
     updateSettings(settings: ObsipediaSettings) {

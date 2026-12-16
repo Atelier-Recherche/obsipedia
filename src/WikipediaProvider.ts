@@ -47,7 +47,7 @@ export class WikipediaProvider implements ISearchProvider {
 
         const resultsContainer = container.createDiv({ cls: 'obsipedia-results' });
         resultsContainer.createEl('h3', { text: t('search.resultsFor', { query }) });
-        const resultsList = resultsContainer.createEl('div', { cls: 'obsipedia-results-list' });
+        const resultsList = resultsContainer.createDiv({ cls: 'obsipedia-results-list' });
 
         results.forEach(result => {
             const resultItem = resultsList.createDiv({ cls: 'obsipedia-result-item' });
@@ -93,7 +93,7 @@ export class WikipediaProvider implements ISearchProvider {
 
         // Page Menu Button
         if (page.sections && page.sections.length > 0) {
-            const menuButton = headerTop.createEl('div', {
+            const menuButton = headerTop.createDiv({
                 cls: 'obsipedia-page-menu-icon clickable-icon',
                 attr: { 'title': t('article.toc') }
             });
@@ -121,7 +121,7 @@ export class WikipediaProvider implements ISearchProvider {
         }
 
         // Search in Page Button
-        const searchButton = headerTop.createEl('div', {
+        const searchButton = headerTop.createDiv({
             cls: 'obsipedia-page-search-icon clickable-icon',
             attr: { 'title': t('article.searchInPage') }
         });
@@ -141,7 +141,9 @@ export class WikipediaProvider implements ISearchProvider {
             contentContainer.querySelectorAll('.obsipedia-highlight').forEach(el => {
                 const parent = el.parentNode;
                 if (parent) {
-                    parent.replaceChild(activeDocument.createTextNode(el.textContent || ''), el);
+                    parent.replaceChild(createFragment((frag) => {
+                        frag.appendText(el.textContent || '');
+                    }), el);
                     parent.normalize();
                 }
             });
@@ -161,21 +163,26 @@ export class WikipediaProvider implements ISearchProvider {
 
             nodesToReplace.forEach(node => {
                 const text = node.textContent || '';
-                const fragment = activeDocument.createDocumentFragment();
+                const fragment = createFragment();
                 let lastIdx = 0;
                 let idx = text.toLowerCase().indexOf(query, lastIdx);
                 const lowerText = text.toLowerCase();
                 while (idx !== -1) {
-                    fragment.appendChild(activeDocument.createTextNode(text.substring(lastIdx, idx)));
-                    const highlight = activeDocument.createElement('span');
-                    highlight.classList.add('obsipedia-highlight');
-                    highlight.textContent = text.substring(idx, idx + query.length);
+                    if (lastIdx < idx) {
+                        fragment.appendText(text.substring(lastIdx, idx));
+                    }
+                    const highlight = createSpan({
+                        cls: 'obsipedia-highlight',
+                        text: text.substring(idx, idx + query.length),
+                    });
                     fragment.appendChild(highlight);
                     matches.push(highlight);
                     lastIdx = idx + query.length;
                     idx = lowerText.indexOf(query, lastIdx);
                 }
-                fragment.appendChild(activeDocument.createTextNode(text.substring(lastIdx)));
+                if (lastIdx < text.length) {
+                    fragment.appendText(text.substring(lastIdx));
+                }
                 node.parentNode?.replaceChild(fragment, node);
             });
 

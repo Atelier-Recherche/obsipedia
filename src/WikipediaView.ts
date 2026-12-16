@@ -175,7 +175,7 @@ export class WikipediaView extends ItemView {
         const resultsContainer = this.contentEl.createDiv({ cls: 'obsipedia-results' });
         resultsContainer.createEl('h3', { text: `Search results for "${query}"` });
 
-        const resultsList = resultsContainer.createEl('div', { cls: 'obsipedia-results-list' });
+        const resultsList = resultsContainer.createDiv({ cls: 'obsipedia-results-list' });
 
         results.forEach(result => {
             const resultItem = resultsList.createDiv({ cls: 'obsipedia-result-item' });
@@ -277,7 +277,7 @@ export class WikipediaView extends ItemView {
         if (headings.length > 0) {
             // Create sticky table of contents
             const tocContainer = pageContainer.createDiv({ cls: 'obsipedia-toc' });
-            tocContainer.createEl('div', { cls: 'obsipedia-toc-title', text: 'Sommaire' });
+            tocContainer.createDiv({ cls: 'obsipedia-toc-title', text: 'Sommaire' });
             const tocList = tocContainer.createDiv({ cls: 'obsipedia-toc-list' });
 
             headings.forEach((heading, index) => {

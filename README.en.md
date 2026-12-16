@@ -5,8 +5,8 @@
 <tr>
 <td><img src="readme-media/logo_obsipedia.png" alt="Obsipedia" width="140" /></td>
 <td align="left">
-<h1 style="margin:0">Obsipedia</h1>
-<p style="margin:0.25em 0 0"><strong>Wikipedia and Wiktionary in Obsidian</strong><br/>Wikipedia · Wiktionary · side panel · mobile</p>
+<h1 style="margin:0">WikiPanel</h1>
+<p style="margin:0.25em 0 0"><strong>Obsipedia — Wikipedia and Wiktionary in Obsidian</strong><br/>Wikipedia · Wiktionary · side panel · mobile</p>
 </td>
 </tr>
 </table>

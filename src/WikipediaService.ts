@@ -219,16 +219,19 @@ export class WikipediaService {
 
         // Convert Wikipedia internal links to markdown FIRST (before other conversions)
         // Format: <a href="/wiki/Page_Title" title="Page Title">Link Text</a>
-        text = text.replace(/<a[^>]*href="\/wiki\/([^"#]+)"[^>]*title="([^"]*)"[^>]*>(.*?)<\/a>/gi, (match, pageName, title, linkText) => {
-            // Skip "Aide:" namespace links
-            if (pageName.startsWith('Aide:') || pageName.startsWith('Help:')) {
-                return this.stripHtml(linkText) || title;
+        text = text.replace(
+            /<a[^>]*href="\/wiki\/([^"#]+)"[^>]*title="([^"]*)"[^>]*>(.*?)<\/a>/gi,
+            (_match: string, pageName: string, title: string, linkText: string): string => {
+                // Skip "Aide:" namespace links
+                if (pageName.startsWith('Aide:') || pageName.startsWith('Help:')) {
+                    return this.stripHtml(linkText) || title;
+                }
+                // Use the link text, fallback to title
+                const displayText = this.stripHtml(linkText) || title;
+                // Store the page name for navigation (will be handled in the view)
+                return `[${displayText}](wiki://${pageName})`;
             }
-            // Use the link text, fallback to title
-            const displayText = this.stripHtml(linkText) || title;
-            // Store the page name for navigation (will be handled in the view)
-            return `[${displayText}](wiki://${pageName})`;
-        });
+        );
 
         // Convert external links
         text = text.replace(/<a[^>]*href="(https?:\/\/[^"]*)"[^>]*>(.*?)<\/a>/gi, '[$2]($1)');

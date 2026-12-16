@@ -275,10 +275,13 @@ export function getLocale(): UILocale {
 }
 
 export function t(key: keyof TranslationKeys, params?: Record<string, string>): string {
-    let str: string = translations[currentLocale][key] ?? translations['en'][key] ?? String(key);
+    const fallback = translations['en'][key];
+    const localized = translations[currentLocale][key];
+    let str = localized ?? fallback ?? String(key);
     if (params) {
-        for (const [k, v] of Object.entries(params)) {
-            str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
+        for (const k of Object.keys(params)) {
+            const v = params[k];
+            str = str.split(`{${k}}`).join(v);
         }
     }
     return str;
