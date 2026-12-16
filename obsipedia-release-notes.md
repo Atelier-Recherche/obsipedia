@@ -1,4 +1,4 @@
-# WikiPanel 1.0.1
+# WikiPanel 1.0.2
 
-cc5d2a4 Rename to WikiPanel, add store release infra and providers
-592328a first commit
+7cddd3b refactor: improve TypeScript typing, update API usage, and enhance build/release configuration
+97edceb release(plugin): 1.0.2
