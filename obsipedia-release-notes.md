@@ -1,4 +1,3 @@
-# WikiPanel 1.0.2
+# WikiPanel 1.0.3
 
-7cddd3b refactor: improve TypeScript typing, update API usage, and enhance build/release configuration
-97edceb release(plugin): 1.0.2
+b9765c1 refactor(settings): support Obsidian 1.13+ setting definitions and improve DOM/i18n helpers
