@@ -1,11 +1,12 @@
+# WikiPanel
+
 <div align="center" id="head">
 
 
 <table>
 <tr>
-<td><img src="readme-media/logo_obsipedia.png" alt="Obsipedia" width="140" /></td>
+<td><img src="readme-media/logo_obsipedia.png" alt="WikiPanel" width="140" /></td>
 <td align="left">
-<h1 style="margin:0">WikiPanel</h1>
 <p style="margin:0.25em 0 0"><strong>Obsipedia — Wikipedia y Wiktionary en Obsidian</strong><br/>Wikipedia · Wiktionary · panel lateral · móvil</p>
 </td>
 </tr>
